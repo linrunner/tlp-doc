@@ -1,14 +1,15 @@
 Files
 =====
 TLP consists – aside from manpages and docs – solely of POSIX compatible shell
-scripts (i.e. without Bash extensions) and Perl scripts.
+scripts (i.e. without Bash extensions), Perl and Python scripts.
 
-To be able to install the essential part of TLP without a dependency on
-NetworkManager, it is recommended to provide two packages:
+To be able to install the essential part of TLP independently, it is recommended to provide three packages:
 
 * **tlp** – Essential functionality
-* **tlp-rdw** – :doc:`/settings/rdw` only (depends on NetworkManager)
-* **tlp-pd** – TLP Profiles Daemon, select profile with a mouse click
+* **tlp-rdw** – :doc:`/settings/rdw` only → Package it separately, as it depends on NetworkManager.
+* **tlp-pd** – TLP Profiles Daemon (select profile with a mouse click) →
+  Package it separately, as tlp-pd provides the same D-Bus interface as power-profiles-daemon.
+  The package should force the latter to be uninstalled via a package conflict.
 
 The following table explains the provided files and assigns them to the
 packages:
