@@ -67,15 +67,27 @@ Application identifier for the hold (defaults to the first word of the command):
 
     -i, --appid <appid>
 
-Holds are automatically released, returning to the user's selected profile, when:
+You can create multiple holds. They are managed like a pushdown stack, with the top one taking effect.
 
-* the holding command exits,
-* the user manually changes the profile (with tlpctl set),
-* the application explicitly releases the hold.
+.. rubric:: Releasing Profile Holds
 
-Multiple holds can be active simultaneously.
+Holds are automatically released when:
 
-List current TLP profile holds (from the `launch` command), showing the profile name,
+* The holding command exits
+* The application explicitly releases the hold
+
+After release, the system returns to the user's selected profile or to the hold stack entry below.
+
+User-initiated profile changes cause all holds to be released simultaneously:
+
+* A mouse click on the desktop
+* The :command:`tlpctl set <profile>` command
+* The :command:`tlp <profile>` or :command:`tlp start` command
+* Removing or connecting the charger (as long as  :ref:`set-auto-switch` is enabled)
+
+.. rubric:: Listing Profile Holds
+
+List the current TLP profile holds created by the :command:`launch` command, showing the profile name,
 application ID, and reason for each hold:
 
 .. code-block:: bash
